@@ -1,0 +1,133 @@
+.modal {
+	position: fixed;
+	inset: 0;
+	z-index: var(--layer-3);
+	width: 100%;
+	height: 100%;
+	padding: 16px;
+	overflow: hidden;
+	background: var(--overlay);
+	text-align: center;
+	font-size: 0; /* Убирает скрытый пробел между ::before и .modal__window, который сдвигает ширину */
+	overscroll-behavior: contain;
+
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity var(--transition-time) ease, visibility var(--transition-time) ease;
+}
+
+.modal--open {
+	opacity: 1;
+	visibility: visible;
+}
+
+.modal::before {
+	content: "";
+	display: inline-block;
+	height: 100%;
+	vertical-align: middle;
+}
+
+.modal__window {
+	display: inline-block;
+	position: relative;
+	width: 100%;
+	max-width: 540px;
+	max-height: calc(100dvh - 32px); /* Точно вписывает окно в экран с учетом padding у .modal */
+	padding: 32px 24px;
+	overflow-y: auto;
+	vertical-align: middle;
+	text-align: left;
+	font-size: 16px; /* Возвращаем нормальный размер шрифта после font-size: 0 у родителя */
+	background-color: var(--bg-color);
+	border-radius: 10px;
+	box-sizing: border-box;
+}
+
+.modal__close {
+	position: absolute;
+	top: 15px;
+	right: 20px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	border: none;
+	background: transparent;
+	cursor: pointer;
+
+	color: var(--second-color);
+	transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.modal__close:hover {
+	color: var(--accent-color);
+}
+
+.modal__close:active {
+	opacity: 0.6;
+}
+
+.modal__group {
+	display: flex;
+	flex-direction: column;
+}
+
+.modal__label {
+	margin-bottom: 6px;
+}
+
+.modal__input,
+.modal__textarea {
+	display: block;
+	width: 100%;
+	box-sizing: border-box;
+	color: var(--text-color);
+	background-color: transparent;
+	border-radius: 4px;
+	border: 1px solid var(--second-color);
+	font-family: inherit;
+
+	padding: 12px 10px;
+	font-size: 16px;
+}
+
+.modal__input:focus,
+.modal__textarea:focus {
+	outline: none;
+	border-color: var(--accent-color);
+}
+
+.modal__textarea {
+	min-height: 80px;
+	resize: vertical;
+}
+
+@media (max-width: 576px) {
+	.modal {
+		padding: 12px;
+	}
+
+	.modal__window {
+		max-height: calc(100dvh - 24px);
+		padding: 28px 16px 20px;
+		border-radius: 8px;
+	}
+
+	.modal__close {
+		top: 10px;
+		right: 10px;
+	}
+
+	.modal__input,
+	.modal__textarea {
+		padding: 10px;
+	}
+
+	.modal__textarea {
+		min-height: 70px;
+	}
+}
+
